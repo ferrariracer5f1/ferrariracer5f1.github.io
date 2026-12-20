@@ -1,1 +1,3 @@
 # Godot 4+ specific ignores
+vite/
+node_modules/
