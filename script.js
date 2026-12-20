@@ -10,10 +10,11 @@ function playRandomSound() {
     const index = Math.floor(Math.random() * 6) + 1;
     
     if (isDamaged) {
-        var audio = new Audio(`sounds/poster_place_${index}.mp3`);
+        var audio = new Audio(`audio/poster_place_${index}.mp3`);
     } else {
-        var audio = new Audio(`sounds/poster_destroy_${index}.mp3`);
+        var audio = new Audio(`audio/poster_destroy_${index}.mp3`);
     }
+    audio.volume = 0.5;
     audio.play().catch(error => {
         console.error("Audio playback failed:", error);
     });
@@ -30,7 +31,7 @@ poster.addEventListener("click", () => {
         playRandomSound();
         animate(basePoster, {
             opacity: 0,
-            duration: 600,
+            duration: 150,
             ease: "inOutQuad",
 
             onComplete: () => {
@@ -44,8 +45,8 @@ poster.addEventListener("click", () => {
         animate(basePoster, {
             scale: [1.15, 1],
             rotate: [-2, 0],
-            opacity: [0, 1],
-            duration: 700,
+            opacity: 1,
+            duration: 300,
             ease: "outCubic",
 
             onComplete: () => {
