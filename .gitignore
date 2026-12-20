@@ -1,3 +1,27 @@
-# Godot 4+ specific ignores
-vite/
-node_modules/
+# OS & IDE
+.DS_Store
+.idea
+.pnpm-store
+*.cpuprofile
+*.local
+*.log
+/.vscode/
+
+# Vite & build outputs
+/dist
+/dist-ssr
+/explorations
+
+# Node & dependency caches
+node_modules
+!**/glob-import/root/dir/node_modules
+!**/fixtures/glob-exports/node_modules
+!**/fixtures/config/native-compat/json-named-import-bare/node_modules
+!**/fixtures/config/native-compat/json-named-import-ok/node_modules
+!**/fixtures/glob-exports/node_modules/my-pkg/dist
+
+# Temporary & cache files
+playground-temp-*
+temp
+TODOs.md
+.eslintcache
