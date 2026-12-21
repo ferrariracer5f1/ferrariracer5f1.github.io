@@ -12,7 +12,7 @@ html, body {
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #191919;
+    background-color: #202020;
 }
 
 .website {
@@ -21,6 +21,30 @@ body {
 
     padding: 16px;
     gap: 12px;
+}
+
+#poster-hint {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translate(-50%, 10px);
+
+    color: #404040;
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    text-align: center;
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+
+    transition:
+        opacity 2000ms ease,
+        transform 2000ms ease;
+}
+
+#poster-hint.visible {
+    opacity: 1;
 }
 
 .poster-area {
@@ -88,4 +112,90 @@ body {
     object-fit: contain;
 
     z-index: 0;
+}
+
+.document-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    z-index: 20;
+}
+
+.document-tabs button {
+    padding: 14px 10px;
+
+    background-color: #202020;
+    color: #404040;
+
+    border: none;
+    border-top: 2px solid #404040;
+
+    font-size: 1rem;
+    cursor: pointer;
+
+    transition: background-color 200ms;
+}
+
+.document-tabs button:hover {
+    background-color: #606060;
+}
+
+.document-tabs button.active {
+    background-color: #c3b9aa;
+    color: #202020;
+}
+
+.document-panel {
+    position: fixed;
+    bottom: 48px;
+
+    width: min(650px, 95vw);
+    height: 65vh;
+
+    padding: 24px;
+
+    background-color: #c3b9aa;
+    color: #202020;
+
+    border: 2px solid #000000;
+    border-radius: 12px 12px 0 0;
+
+    overflow-y: auto;
+
+    z-index: 15;
+
+    /* Hidden by default */
+    transform: translateY(calc(100% + 48px));
+    visibility: hidden;
+
+    transition:
+        transform 450ms ease,
+        visibility 450ms;
+}
+
+.document-panel.open {
+    transform: translateY(0);
+    visibility: visible;
+}
+
+#essay1 {
+    left: 0;
+}
+
+#worksCited {
+    left: 50%;
+    transform: translate(-50%, calc(100% + 48px));
+}
+
+#worksCited.open {
+    transform: translate(-50%, 0);
+}
+
+#essay2 {
+    right: 0;
 }
